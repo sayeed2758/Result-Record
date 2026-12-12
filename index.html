@@ -146,37 +146,36 @@ dialog::backdrop{background:#10263c99;backdrop-filter:blur(3px)}
 #printArea{display:none}
 @page{size:A4 portrait;margin:6mm}
 @media print{
- body{background:#fff!important;color:#111!important}
+ html,body{width:100%;height:100%;margin:0!important;padding:0!important;background:#fff!important;color:#111!important}
  body *{visibility:hidden!important}
  #printArea,#printArea *{visibility:visible!important}
- #printArea{display:block!important;position:absolute;left:0;top:0;width:100%;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;color:#111}
- .print-frame{box-sizing:border-box;width:100%;border:.35mm solid #16496d;border-radius:2mm;padding:3mm}
- .print-head{display:grid;grid-template-columns:23mm 1fr 23mm;align-items:center;gap:3mm;border:1.2px solid #16496d;border-radius:2.5mm;padding:2.2mm 3mm;text-align:center}
- .print-logo{width:21mm;height:21mm;object-fit:contain;justify-self:start}
- .print-school{margin:0;color:#123e62;font-size:16pt;line-height:1.1;font-weight:900;letter-spacing:.15pt}
- .print-address{font-size:9.2pt;font-weight:700;margin:1mm 0 0;color:#333}
- .print-spacer{width:21mm}
- .print-rule{height:1.5mm;background:#bd3f48;margin:1.5mm 0 0}
- .print-title{text-align:center;font-size:11.5pt;font-weight:900;letter-spacing:.65pt;margin:2.4mm 0 1.2mm}
- .print-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:1mm 4mm;margin:0 0 2mm;font-size:8.6pt}
- .print-meta div{border-bottom:.22mm solid #777;padding:1mm .8mm;min-height:5.5mm}
+ #printArea{display:block!important;position:absolute;left:0;top:0;width:100%;height:285mm;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;color:#111}
+ .print-frame{box-sizing:border-box;width:100%;height:285mm;display:flex;flex-direction:column;border:.35mm solid #16496d;border-radius:2mm;padding:4mm;overflow:hidden}
+ /* Header treatment follows the supplied reference: logo left, centered identity and a thin blue rule. */
+ .print-head{display:grid;grid-template-columns:18mm minmax(0,1fr) 18mm;align-items:center;gap:2mm;padding:0 1mm 2.1mm;border:0;border-bottom:.65mm solid #16496d;border-radius:0;text-align:center;flex:none}
+ .print-logo{width:15.5mm;height:15.5mm;object-fit:contain;justify-self:start}
+ .print-school{margin:0;color:#123e62;font-size:16.5pt;line-height:1.12;font-weight:800;letter-spacing:.1pt}
+ .print-address{font-size:9pt;font-weight:600;margin:1mm 0 0;color:#333}
+ .print-spacer{width:15.5mm}
+ .print-rule{display:none}
+ .print-title{text-align:center;font-size:11.5pt;font-weight:900;letter-spacing:.55pt;margin:2.2mm 0 2mm;flex:none}
+ .print-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3mm 4mm;margin:0 0 2.2mm;font-size:8.8pt;flex:none}
+ .print-meta div{border-bottom:.22mm solid #777;padding:1.15mm .8mm;min-height:5.7mm;box-sizing:border-box}
  .print-meta b{color:#333}
- .print-table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:0}
- .print-table th,.print-table td{border:.25mm solid #333;padding:1.15mm 1.6mm;font-size:9.1pt;line-height:1.15;color:#111;background:#fff}
+ .print-table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:0;flex:1 1 auto;margin:0}
+ .print-table th,.print-table td{border:.3mm solid #333;padding:1.35mm 1.8mm;font-size:9.2pt;line-height:1.2;color:#111;background:#fff;vertical-align:middle}
  .print-table th{background:#e8f1f6!important;text-transform:uppercase;font-size:8.2pt;text-align:center;font-weight:900;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .print-table td:nth-child(1),.print-table td:nth-child(3),.print-table td:nth-child(4){text-align:center}
  .print-table td:nth-child(2){text-align:left}
- /* Only the marks and grade text is coloured; their cells remain plain white. */
- .print-table td.print-marks{font-size:9.5pt;text-align:center;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.15pt;color:#087f78!important;background:#fff!important}
- .print-table td.print-grade{font-size:9.5pt;text-align:center;font-weight:900;color:#6336a6!important;background:#fff!important}
+ .print-table td.print-marks{font-size:9.5pt;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.12pt;color:#087f78!important;background:#fff!important}
+ .print-table td.print-grade{font-size:9.5pt;text-align:center;font-weight:800;color:#6336a6!important;background:#fff!important}
  .print-table td:nth-child(3),.print-table td:nth-child(4){-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .print-table td.print-name{font-size:10pt;line-height:1.1;font-weight:800;white-space:normal;overflow-wrap:anywhere}
+ .print-table td.print-name{font-size:10.2pt;line-height:1.2;font-weight:500;white-space:normal;overflow-wrap:anywhere;padding-left:2.2mm;padding-right:2.2mm}
  .print-table td.print-name.boy-name{color:#155eaa!important}
  .print-table td.print-name.girl-name{color:#c62828!important}
  .print-table thead{display:table-header-group}
  .print-table tr{page-break-inside:avoid;break-inside:avoid}
- .print-summary{display:flex;justify-content:space-between;gap:3mm;border:.3mm solid #8293a0;background:#f7fafc;padding:1.7mm 2.5mm;margin-top:2mm;font-size:8.2pt;font-weight:700;line-height:1.2}
- .print-note-box{border:.3mm solid #16496d;border-radius:1.5mm;padding:1.6mm 2mm;margin-top:2mm;text-align:center;font-size:7.8pt;font-weight:700;letter-spacing:.15pt;color:#34495a}
+ .print-note{margin-top:auto;padding:2mm 0 .5mm;text-align:center;color:#b9c0c7!important;font-size:7pt;font-weight:400;letter-spacing:.05pt;line-height:1.2;flex:none}
  #printArea,#printArea *{animation:none!important;transition:none!important}
  .no-print{display:none!important}
 }
@@ -381,12 +380,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e9f4fb 0,transparent 34%),radi
     <thead><tr><th style="width:9%">Roll No.</th><th style="width:61%">Student's Name</th><th style="width:15%">Marks</th><th style="width:15%">Grade</th></tr></thead>
     <tbody id="printRows"></tbody>
   </table>
-  <div class="print-summary">
-    <span>Marks Entered: <b id="pEntered">0</b></span>
-    <span>Class Average: <b id="pAverage">—</b></span>
-    <span>Highest Marks: <b id="pHighest">—</b></span>
-  </div>
-  <div class="print-note-box">This is an auto generated computerized print</div>
+  <div class="print-note">This is an auto generated computerized print</div>
   </div>
 </section>
 
@@ -757,20 +751,17 @@ $('newSheetBtn').addEventListener('click',()=>{
 });
 function printReport(){
  saveDetails();
- const d=details(),all=roster(),entered=all.filter(s=>s.marks!==''&&Number.isFinite(Number(s.marks)));
+ const d=details(),all=roster();
  $('pClass').textContent=currentClass;$('pSubject').textContent=d.subject||'—';
  $('pExam').textContent=d.exam||'—';$('pMax').textContent=maxMarks();
  $('pDate').textContent=d.date?new Date(d.date+'T00:00:00').toLocaleDateString('en-IN'):'—';
  $('pTotal').textContent=all.length;
- $('pEntered').textContent=entered.length;
- if(entered.length){
-  const vals=entered.map(s=>Number(s.marks)),avg=vals.reduce((a,b)=>a+b,0)/vals.length;
-  $('pAverage').textContent=(avg/maxMarks()*100).toFixed(1)+'%';
-  $('pHighest').textContent=formatMark(Math.max(...vals));
- }else{$('pAverage').textContent='—';$('pHighest').textContent='—'}
  const body=$('printRows');body.innerHTML='';
+ // Stretch each student row so the report uses the full printable A4 height.
+ const rowHeight=Math.max(5.8,Math.min(15,214/Math.max(1,all.length)));
  all.forEach(s=>{
   const tr=document.createElement('tr');
+  tr.style.height=rowHeight.toFixed(2)+'mm';
   [s.roll,s.name,formatMark(s.marks),gradeFor(s.marks)||'—'].forEach((v,index)=>{
    const td=document.createElement('td');td.textContent=v;
    if(index===1)td.className='print-name '+(s.gender==='girl'?'girl-name':'boy-name');
