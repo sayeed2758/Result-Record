@@ -173,6 +173,17 @@ dialog::backdrop{background:#10263c99;backdrop-filter:blur(3px)}
  .print-note{text-align:center;color:#666;font-size:7pt;margin-top:4mm}
  .no-print{display:none!important}
 }
+
+/* Official ALHERA grade matrix */
+#gradeGrid{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #dce6ef;border-radius:12px;background:#fff}
+.grade-chart-table{border-collapse:collapse;width:100%;min-width:760px;font-size:12px;text-align:center}
+.grade-chart-table th,.grade-chart-table td{padding:11px 9px;border:1px solid #dce6ef;white-space:nowrap}
+.grade-chart-table thead th{background:#123b63;color:#fff;font-weight:900}
+.grade-chart-table tbody th{background:#edf5fa;color:#123b63;font-weight:900}
+.grade-chart-table tbody td{font-weight:750;color:#243e54}
+.grade-chart-table .grade-chart-note th,.grade-chart-table .grade-chart-note td{background:#fff8e8;color:#78591b;font-size:11px}
+.grade-chart-note td{font-weight:700}
+
 </style>
 </head>
 <body>
@@ -250,7 +261,10 @@ dialog::backdrop{background:#10263c99;backdrop-filter:blur(3px)}
       <div class="field-grid">
         <div class="field"><label for="subjectInput">Subject</label><input id="subjectInput" placeholder="e.g. English"></div>
         <div class="field"><label for="examInput">Examination</label><input id="examInput" value="FA-II"></div>
-        <div class="field"><label for="maxMarksInput">Full Marks</label><input id="maxMarksInput" type="number" min="1" max="1000" step="1" value="100"></div>
+        <div class="field"><label for="maxMarksInput">Full Marks</label><select id="maxMarksInput" aria-label="Full Marks">
+          <option value="20">20</option><option value="30">30</option><option value="50">50</option>
+          <option value="70">70</option><option value="80">80</option><option value="100" selected>100</option><option value="200">200</option>
+        </select></div>
         <div class="field"><label for="dateInput">Exam Date</label><input id="dateInput" type="date"></div>
         <div class="field"><label>Current Class</label><input id="classReadOnly" value="Class 8" readonly></div>
       </div>
@@ -292,9 +306,9 @@ dialog::backdrop{background:#10263c99;backdrop-filter:blur(3px)}
 
   <section class="view" id="view-grades">
     <section class="panel">
-      <div class="panel-head"><div><div class="section-kicker">Automatic grading</div><h2>Grade Percentage Settings</h2><p>Change minimum percentage values to match the school's official grading policy.</p></div><button class="btn btn-quiet btn-sm" id="resetGradesBtn">Reset Defaults</button></div>
-      <div class="grade-grid" id="gradeGrid"></div>
-      <div class="notice" style="margin:14px 0 0"><span class="notice-icon">％</span><div><strong>How grade is calculated:</strong> Percentage = (Marks Obtained ÷ Full Marks) × 100. The app assigns the first matching minimum percentage. Default scale: A1 ≥ 91, A2 ≥ 81, B1 ≥ 71, B2 ≥ 61, C1 ≥ 51, C2 ≥ 41, D ≥ 33, and E below 33.</div></div>
+      <div class="panel-head"><div><div class="section-kicker">Official school grading</div><h2>Marks-wise Grade Reference</h2><p>These score bands are copied from the ALHERA grading chart. Select one of the listed full-mark values in Marks Entry.</p></div><button class="btn btn-quiet btn-sm" id="resetGradesBtn" type="button" disabled>Official Scale · Fixed</button></div>
+      <div class="grade-grid" id="gradeGrid" aria-label="Official marks grade chart"></div>
+      <div class="notice" style="margin:14px 0 0"><span class="notice-icon">ⓘ</span><div><strong>Strict grading rule:</strong> Grade is matched against the actual marks obtained, not a percentage conversion. If a score falls in a range not printed in the school's chart, the app displays <strong>NG (Not Graded)</strong> rather than guessing a grade.</div></div>
     </section>
   </section>
 
@@ -382,6 +396,18 @@ const INITIAL={
 ]
 };
 const DEFAULT_GRADES=[{label:'A1',min:91},{label:'A2',min:81},{label:'B1',min:71},{label:'B2',min:61},{label:'C1',min:51},{label:'C2',min:41},{label:'D',min:33},{label:'E',min:0}];
+// Exact score bands transcribed from the official ALHERA chart supplied by the school.
+// Any omitted score interval is deliberately returned as NG (Not Graded).
+const ALLOWED_FULL_MARKS=[20,30,50,70,80,100,200];
+const GRADE_BANDS={
+ 20:[['A1',19,20],['A2',17,18],['B1',15,16],['B2',13,14],['C1',11,12],['C2',9,10],['D',7,8],['E1',5,6],['E2',0,4]],
+ 30:[['A1',28,30],['A2',25,27],['B1',22,24],['B2',19,21],['C1',16,18],['C2',13,15],['D',10,12],['E1',7,9],['E2',4,6]],
+ 50:[['A1',46,50],['A2',41,45],['B1',36,40],['B2',31,35],['C1',26,30],['C2',21,25],['D',16,20],['E1',11,15],['E2',0,10]],
+ 70:[['A1',64,70],['A2',57,63],['B1',50,56],['B2',43,49],['C1',36,42],['C2',29,35],['D',22,28],['E1',15,21],['E2',8,14]],
+ 80:[['A1',73,80],['A2',65,72],['B1',57,64],['B2',49,56],['C1',41,48],['C2',33,40],['D',25,32],['E1',11,24],['E2',0,10]],
+ 100:[['A1',91,100],['A2',81,90],['B1',71,80],['B2',61,70],['C1',51,60],['C2',41,50],['D',31,40],['E1',21,30],['E2',11,20]],
+ 200:[['A1',181,200],['A2',161,180],['B1',141,160],['B2',121,140],['C1',101,120],['C2',81,100],['D',61,80],['E1',41,60],['E2',21,40]]
+};
 const $=id=>document.getElementById(id);
 let currentClass='8',editIndex=-1,sortAscending=true;
 
@@ -442,14 +468,17 @@ function save(){
 function cls(){return data.classes[currentClass]}
 function roster(){return cls().students}
 function details(){return cls().details}
-function maxMarks(){const n=Number(details().maxMarks);return Number.isFinite(n)&&n>0?n:100}
-function pct(m){return (Number(m)/maxMarks())*100}
+function maxMarks(){
+ const n=Number(details().maxMarks);
+ return ALLOWED_FULL_MARKS.includes(n)?n:100;
+}
 function gradeFor(m){
- if(m===''||m===null||m===undefined||!Number.isFinite(Number(m)))return '';
- const p=pct(m);
- const scale=[...data.grades].sort((a,b)=>Number(b.min)-Number(a.min));
- const hit=scale.find(g=>p>=Number(g.min));
- return hit?hit.label:scale[scale.length-1].label;
+ if(m===''||m===null||m===undefined)return '';
+ const score=Number(m),full=maxMarks();
+ if(!Number.isFinite(score)||!Number.isInteger(score)||score<0||score>full)return '';
+ const bands=GRADE_BANDS[full]||[];
+ const hit=bands.find(([label,min,max])=>score>=min&&score<=max);
+ return hit?hit[0]:'NG';
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function initials(s){return String(s||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}
@@ -486,7 +515,7 @@ function renderMarks(){
   if(q&&!(`${s.roll} ${s.name}`.toLowerCase().includes(q)))return;
   const g=gradeFor(s.marks),tr=document.createElement('tr');
   tr.innerHTML=`<td class="roll-cell">${esc(s.roll)}</td><td class="name-cell">${esc(s.name)}</td>
-   <td><input class="marks-field" type="number" data-mark-index="${i}" min="0" max="${maxMarks()}" step="0.01" placeholder="—" value="${esc(s.marks)}" aria-label="Marks for ${esc(s.name)}"></td>
+   <td><input class="marks-field" type="number" data-mark-index="${i}" min="0" max="${maxMarks()}" step="1" placeholder="—" value="${esc(s.marks)}" aria-label="Marks for ${esc(s.name)}"></td>
    <td style="text-align:center"><span class="grade-pill ${g?'':'empty'}" id="grade-${i}">${g||'—'}</span></td>
    <td style="text-align:center"><span class="helper" id="status-${i}">${s.marks===''?'Pending':'Entered'}</span></td>`;
   tbody.appendChild(tr);
@@ -510,11 +539,38 @@ function renderRoster(){
 }
 function renderGrades(){
  const root=$('gradeGrid');root.innerHTML='';
- data.grades.forEach((g,i)=>{
-  const item=document.createElement('div');item.className='grade-box';
-  item.innerHTML=`<strong>${esc(g.label)}</strong><input type="number" data-grade-index="${i}" min="0" max="100" step="1" value="${esc(g.min)}" aria-label="${esc(g.label)} minimum percentage"><small>Minimum %</small>`;
-  root.appendChild(item);
+ const maxes=ALLOWED_FULL_MARKS;
+ const labels=['A1','A2','B1','B2','C1','C2','D','E1','E2'];
+ const table=document.createElement('table');table.className='grade-chart-table';
+ const thead=document.createElement('thead');
+ const head=document.createElement('tr');
+ const first=document.createElement('th');first.textContent='Grade';head.appendChild(first);
+ maxes.forEach(n=>{const th=document.createElement('th');th.textContent=String(n);head.appendChild(th)});
+ thead.appendChild(head);table.appendChild(thead);
+ const tbody=document.createElement('tbody');
+ labels.forEach(label=>{
+  const tr=document.createElement('tr');
+  const th=document.createElement('th');th.textContent=label;tr.appendChild(th);
+  maxes.forEach(n=>{
+   const td=document.createElement('td');
+   const band=(GRADE_BANDS[n]||[]).find(x=>x[0]===label);
+   td.textContent=band?`${band[1]}–${band[2]}`:'—';
+   tr.appendChild(td);
+  });
+  tbody.appendChild(tr);
  });
+ const note=document.createElement('tr');note.className='grade-chart-note';
+ const noteHead=document.createElement('th');noteHead.textContent='Unlisted';note.appendChild(noteHead);
+ maxes.forEach(n=>{
+  const td=document.createElement('td');
+  const sorted=[...(GRADE_BANDS[n]||[])].sort((a,b)=>a[1]-b[1]);
+  const missing=[];let expected=0;
+  sorted.forEach((b)=>{if(b[1]>expected)missing.push(`${expected}–${b[1]-1}`);expected=b[2]+1});
+  if(expected<n+1)missing.push(`${expected}–${n}`);
+  td.textContent=missing.length?missing.join(', '):'None';
+  note.appendChild(td);
+ });
+ tbody.appendChild(note);table.appendChild(tbody);root.appendChild(table);
 }
 function nextRoll(){
  const nums=roster().map(s=>Number.parseInt(s.roll,10)).filter(Number.isFinite);
@@ -523,7 +579,9 @@ function nextRoll(){
 function fillDetails(){
  $('subjectInput').value=details().subject||'';
  $('examInput').value=details().exam||'FA-II';
- $('maxMarksInput').value=details().maxMarks||100;
+ const full=Number(details().maxMarks);
+ details().maxMarks=ALLOWED_FULL_MARKS.includes(full)?full:100;
+ $('maxMarksInput').value=String(details().maxMarks);
  $('dateInput').value=details().date||'';
 }
 function saveDetails(){
@@ -548,7 +606,7 @@ $('examInput').addEventListener('input',saveDetails);
 $('dateInput').addEventListener('change',saveDetails);
 $('maxMarksInput').addEventListener('change',()=>{
  const n=Number($('maxMarksInput').value);
- if(!Number.isFinite(n)||n<=0){alert('Full Marks must be greater than zero.');$('maxMarksInput').value=maxMarks();return}
+ if(!ALLOWED_FULL_MARKS.includes(n)){alert('Please choose one of the official full marks: 20, 30, 50, 70, 80, 100 or 200.');$('maxMarksInput').value=String(maxMarks());return}
  details().maxMarks=n;
  roster().forEach(s=>{if(s.marks!==''&&Number(s.marks)>n)s.marks=''});
  save();renderMarks();
@@ -557,8 +615,10 @@ $('marksSearch').addEventListener('input',renderMarks);
 $('marksRows').addEventListener('input',e=>{
  const input=e.target.closest('[data-mark-index]');if(!input)return;
  const i=Number(input.dataset.markIndex),v=input.value;
- if(v!==''&&(!Number.isFinite(Number(v))||Number(v)<0||Number(v)>maxMarks())){
-  input.setCustomValidity('Enter a value from 0 to '+maxMarks()+'.');input.reportValidity();input.setCustomValidity('');return;
+ if(v!==''&&(!Number.isFinite(Number(v))||!Number.isInteger(Number(v))||Number(v)<0||Number(v)>maxMarks())){
+  input.setCustomValidity('Enter a whole-number mark from 0 to '+maxMarks()+'.');input.reportValidity();input.setCustomValidity('');
+  input.value=roster()[i].marks;
+  return;
  }
  roster()[i].marks=v;
  const g=gradeFor(v),pill=$('grade-'+i),status=$('status-'+i);
