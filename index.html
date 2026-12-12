@@ -94,7 +94,7 @@ tbody tr:hover{background:#f8fbfd}
 .action-icon{background:transparent;border:0;border-radius:7px;padding:6px 9px;color:#b73d47;font-size:16px;font-weight:900}
 .action-icon:hover{background:#fff0f0}
 .empty-state{padding:28px;text-align:center;color:#7d8c9b;font-size:12px}
-.student-form{display:grid;grid-template-columns:110px minmax(160px,1fr) auto;gap:9px;max-width:640px;margin-top:13px}
+.student-form{display:grid;grid-template-columns:90px minmax(160px,1fr) 110px auto;gap:9px;max-width:860px;margin-top:13px}
 .student-actions{display:flex;gap:8px;flex-wrap:wrap}
 .list-card{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid #e4ebf1;border-radius:11px;background:#fff}
 .list-card+.list-card{margin-top:7px}
@@ -128,7 +128,7 @@ dialog{border:0;border-radius:16px;padding:0;width:min(440px,calc(100% - 28px));
 dialog::backdrop{background:#10263c99;backdrop-filter:blur(3px)}
 .dialog-inner{padding:20px}
 .dialog-inner h3{margin:0 0 14px;color:var(--navy);font-size:16px}
-.dialog-fields{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.dialog-fields{display:grid;grid-template-columns:90px minmax(140px,1fr) 105px;gap:10px}
 .dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
 @media(max-width:900px){.field-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grade-grid{grid-template-columns:repeat(4,1fr)}.summary-row{grid-template-columns:1fr}}
 @media(max-width:620px){
@@ -137,9 +137,9 @@ dialog::backdrop{background:#10263c99;backdrop-filter:blur(3px)}
  .toolbar{width:100%}.toolbar .btn{flex:1}.nav-tabs{overflow-x:auto;flex-wrap:nowrap}.tab-btn{white-space:nowrap;padding:9px 11px}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat-card{padding:12px}.stat-card strong{font-size:21px}
  .panel{padding:13px;border-radius:13px}.field-grid{grid-template-columns:1fr 1fr}.field-grid .field:last-child{grid-column:1/-1}
- .panel-head{margin-bottom:11px}.student-form{grid-template-columns:85px minmax(100px,1fr)}.student-form button{grid-column:1/-1}
+ .panel-head{margin-bottom:11px}.student-form{grid-template-columns:85px minmax(100px,1fr)}.student-form select{grid-column:1/-1}.student-form button{grid-column:1/-1}
  .grade-grid{grid-template-columns:repeat(4,1fr)}.quick-card{grid-template-columns:1fr 1fr}
- .list-edit{grid-template-columns:65px minmax(110px,1fr) auto}.list-edit .delete-roster{grid-column:3;grid-row:1}
+ .list-edit{grid-template-columns:65px minmax(110px,1fr) auto}.list-edit .delete-roster{grid-column:3;grid-row:1}.dialog-fields{grid-template-columns:1fr}
 }
 @media(max-width:390px){.class-btn{padding:8px 8px;font-size:11px}.field-grid{grid-template-columns:1fr}.field-grid .field:last-child{grid-column:auto}.grade-grid{grid-template-columns:repeat(2,1fr)}.quick-card{grid-template-columns:1fr}}
 /* A4 report layout */
@@ -156,7 +156,10 @@ dialog::backdrop{background:#10263c99;backdrop-filter:blur(3px)}
  .print-address{font-size:10pt;font-weight:700;margin:1.5mm 0 0;color:#333}
  .print-spacer{width:23mm}
  .print-rule{height:2mm;background:#bd3f48;margin:2mm 0 0}
- .print-title{text-align:center;font-size:12pt;font-weight:900;letter-spacing:1pt;margin:4mm 0 2.5mm}
+ .print-title{text-align:center;font-size:12pt;font-weight:900;letter-spacing:1pt;margin:4mm 0 1.5mm}
+ .print-legend{display:flex;justify-content:center;gap:5mm;font-size:7.5pt;font-weight:700;margin:0 0 2.5mm;color:#4b5563}
+ .legend-dot{display:inline-block;width:2.2mm;height:2.2mm;border-radius:50%;vertical-align:middle;margin-right:1mm}
+ .legend-boy{background:#155eaa}.legend-girl{background:#c62828}.legend-marks{background:#087f78}.legend-grade{background:#6336a6}
  .print-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm 5mm;margin:0 0 3mm;font-size:9pt}
  .print-meta div{border-bottom:.25mm solid #777;padding:1.5mm 1mm;min-height:7mm}
  .print-meta b{color:#333}
@@ -164,15 +167,54 @@ dialog::backdrop{background:#10263c99;backdrop-filter:blur(3px)}
  .print-table th,.print-table td{border:.25mm solid #333;padding:1.45mm 2mm;font-size:9pt;color:#111}
  .print-table th{background:#e8f1f6!important;text-transform:uppercase;font-size:8.3pt;text-align:center;font-weight:900;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .print-table td:nth-child(1),.print-table td:nth-child(3),.print-table td:nth-child(4){text-align:center}
- .print-table td:nth-child(3){font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.25pt}
  .print-table td:nth-child(2){text-align:left}
+ .print-table td:nth-child(3){text-align:center;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.25pt;color:#087f78!important;background:#eaf8f6!important}
+ .print-table td:nth-child(4){text-align:center;font-weight:900;color:#6336a6!important;background:#f2edff!important}
+ .print-table td:nth-child(3),.print-table td:nth-child(4){-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .print-table td.print-name.boy-name{color:#155eaa!important;font-weight:800}
+ .print-table td.print-name.girl-name{color:#c62828!important;font-weight:800}
  .print-table thead{display:table-header-group}
  .print-table tr{page-break-inside:avoid;break-inside:avoid}
- .print-summary{display:flex;justify-content:space-between;gap:4mm;border:1px solid #aab7c1;background:#f7fafc;padding:2mm 3mm;margin-top:3mm;font-size:8.5pt;font-weight:700}
- .print-footer{display:flex;justify-content:space-between;align-items:flex-end;margin-top:17mm;font-size:9pt}
- .print-sign{width:34%;text-align:center;border-top:.3mm solid #222;padding-top:2mm}
- .print-note{text-align:center;color:#666;font-size:7pt;margin-top:4mm}
+ .print-summary{display:flex;justify-content:space-between;gap:4mm;border:1px solid #aab7c1;background:#f7fafc;padding:2.2mm 3mm;margin-top:3mm;font-size:8.5pt;font-weight:700}
+ .print-note{text-align:center;color:#666;font-size:7pt;margin-top:7mm}
+ #printArea,#printArea *{animation:none!important;transition:none!important}
  .no-print{display:none!important}
+}
+
+
+/* Professional motion and clear gender/marks/grade colour system */
+body{background:radial-gradient(ellipse at 8% 0%,#e9f4fb 0,transparent 34%),radial-gradient(ellipse at 94% 12%,#f3f0ff 0,transparent 28%),var(--bg)}
+.hero{background-size:170% 170%;animation:heroShift 18s ease-in-out infinite}
+@keyframes heroShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.brand-logo{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.brand-logo:hover{transform:rotate(-4deg) scale(1.055);box-shadow:0 10px 25px #0004}
+.stat-card,.panel,.welcome-card,.quick-link{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.stat-card{animation:cardRise .55s both}
+.stat-card:nth-child(2){animation-delay:.07s}.stat-card:nth-child(3){animation-delay:.14s}.stat-card:nth-child(4){animation-delay:.21s}
+@keyframes cardRise{from{opacity:0;transform:translateY(13px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.stat-card:hover,.panel:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(16,43,73,.12)}
+.nav-tabs{box-shadow:0 5px 15px #163a5909}
+.tab-btn{position:relative;overflow:hidden}
+.tab-btn:after{content:"";position:absolute;left:18%;right:18%;bottom:3px;height:2px;border-radius:4px;background:#2b83b4;transform:scaleX(0);transition:transform .25s}
+.tab-btn.active:after{transform:scaleX(1)}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffffff38 48%,transparent 70%);transform:translateX(-130%);transition:transform .55s}
+.btn:hover:after{transform:translateX(130%)}
+.quick-link:hover{transform:translateY(-3px);border-color:#b8d1e3;box-shadow:0 12px 24px #143a5a18}
+.welcome-card:after{animation:slowTurn 24s linear infinite}
+@keyframes slowTurn{to{transform:rotate(377deg)}}
+.name-boy{color:#155eaa!important;font-weight:800}
+.name-girl{color:#c62828!important;font-weight:800}
+.marks-field{color:#087f78;font-weight:900}
+.grade-pill{background:#f0eaff;color:#6336a6;border:1px solid #dfd2ff}
+.grade-pill.empty{background:#f1f3f5;color:#96a1ab;border-color:#e6e9ed}
+.gender-select{font-weight:750;color:#25455f}
+@media(max-width:620px){
+ .stat-card:hover,.panel:hover{transform:none}
+ .hero{animation-duration:25s}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
 /* Official ALHERA grade matrix */
@@ -236,7 +278,7 @@ dialog::backdrop{background:#10263c99;backdrop-filter:blur(3px)}
       <div class="welcome-card">
         <div class="section-kicker" style="color:#cce9fa">ALHERA RESULT DESK</div>
         <h2 id="welcomeTitle">Class 8 Result Workspace</h2>
-        <p>Enter students' marks, let the grade calculate automatically, and print a clean A4 result sheet with the official school logo and signature spaces.</p>
+        <p>Enter students' marks, let the grade calculate automatically, and print a clean A4 result sheet with the official school logo and clear colour-coded marks and grades.</p>
         <button class="btn" style="background:#fff;color:#123d61" data-go="marks">Open Marks Entry →</button>
       </div>
       <div class="quick-card">
@@ -299,6 +341,7 @@ dialog::backdrop{background:#10263c99;backdrop-filter:blur(3px)}
       <div class="student-form">
         <input id="newRoll" placeholder="Roll No." aria-label="New roll number">
         <input id="newName" placeholder="Enter full student name" aria-label="New student name">
+        <select id="newGender" class="gender-select" aria-label="Student gender"><option value="boy">Boy</option><option value="girl">Girl</option></select>
         <button class="btn btn-green" id="addStudentBtn">＋ Add Student</button>
       </div>
       <p class="helper" style="margin:10px 0 0">Note: Names have been typed from handwritten register photos. Please review spellings and edit any name that needs correction.</p>
@@ -326,6 +369,7 @@ dialog::backdrop{background:#10263c99;backdrop-filter:blur(3px)}
   </div>
   <div class="print-rule"></div>
   <div class="print-title">STUDENT MARKS &amp; GRADE SHEET</div>
+  <div class="print-legend"><span><i class="legend-dot legend-boy"></i> Boys</span><span><i class="legend-dot legend-girl"></i> Girls</span><span><i class="legend-dot legend-marks"></i> Marks</span><span><i class="legend-dot legend-grade"></i> Grade</span></div>
   <div class="print-meta">
     <div><b>Class:</b> <span id="pClass">8</span></div>
     <div><b>Subject:</b> <span id="pSubject">—</span></div>
@@ -343,7 +387,6 @@ dialog::backdrop{background:#10263c99;backdrop-filter:blur(3px)}
     <span>Class Average: <b id="pAverage">—</b></span>
     <span>Highest Marks: <b id="pHighest">—</b></span>
   </div>
-  <div class="print-footer"><div class="print-sign">Class Teacher's Signature</div><div class="print-sign">Principal's Signature</div></div>
   <div class="print-note">ALHERA ENGLISH MEDIUM SCHOOL · Fun City Jamudalak</div>
 </section>
 
@@ -353,6 +396,7 @@ dialog::backdrop{background:#10263c99;backdrop-filter:blur(3px)}
     <div class="dialog-fields">
       <div><label class="field-label" for="editRoll">Roll Number</label><input id="editRoll" required></div>
       <div><label class="field-label" for="editName">Student Name</label><input id="editName" required></div>
+      <div><label class="field-label" for="editGender">Gender</label><select id="editGender" class="gender-select"><option value="boy">Boy</option><option value="girl">Girl</option></select></div>
     </div>
     <div class="dialog-actions"><button class="btn btn-quiet" value="cancel">Cancel</button><button class="btn btn-primary" id="saveEditBtn" value="save">Save Changes</button></div>
   </form>
@@ -396,6 +440,16 @@ const INITIAL={
 ['16','Ayesha Jindeus'],['17','Amaz Shakir'],['18','Raja Barik'],['19','Subhashree Pawl']
 ]
 };
+// Initial gender labels follow the red/blue pen pattern in the supplied class registers (red = girls, blue = boys).
+// They can be corrected in Student Directory; rolls keep the label attached when names are edited.
+const GIRL_ROLLS={
+ '4':['01','02','04','05','06','09','10','12','15','16','18','21','22','23','25'],
+ '5':['02','03','04','05','06','08','12','13','17','18'],
+ '6':['01','02','05','07','11','12','13','14'],
+ '7':['02','03','04','06','07','08','10','11','12','14','16','17','21'],
+ '8':['03','04','06','07','08','09','10','15','16','19']
+};
+function defaultGender(classNo,roll){return (GIRL_ROLLS[String(classNo)]||[]).includes(String(roll).padStart(2,'0'))?'girl':'boy'}
 const DEFAULT_GRADES=[{label:'A1',min:91},{label:'A2',min:81},{label:'B1',min:71},{label:'B2',min:61},{label:'C1',min:51},{label:'C2',min:41},{label:'D',min:33},{label:'E',min:0}];
 // Exact score bands transcribed from the official ALHERA chart supplied by the school.
 // Any omitted score interval is deliberately returned as NG (Not Graded).
@@ -412,11 +466,11 @@ const GRADE_BANDS={
 const $=id=>document.getElementById(id);
 let currentClass='8',editIndex=-1,sortAscending=true;
 
-function makeClass(roster){
- return {students:roster.map(([roll,name])=>({roll,name,marks:''})),details:{subject:'',exam:'FA-II',maxMarks:100,date:''}};
+function makeClass(roster,classNo){
+ return {students:roster.map(([roll,name])=>({roll,name,marks:'',gender:defaultGender(classNo,roll)})),details:{subject:'',exam:'FA-II',maxMarks:100,date:''}};
 }
 function freshData(){
- const classes={};Object.keys(INITIAL).forEach(c=>classes[c]=makeClass(INITIAL[c]));
+ const classes={};Object.keys(INITIAL).forEach(c=>classes[c]=makeClass(INITIAL[c],c));
  return {classes,grades:DEFAULT_GRADES.map(g=>({...g}))};
 }
 function loadData(){
@@ -436,7 +490,7 @@ function loadData(){
     }else{
      const roster=oldClass.students;
      const isNonEmpty=roster.some(s=>String(s.name||'').trim());
-     if(isNonEmpty)seeded.classes[c].students=roster.map(s=>({roll:String(s.roll||''),name:String(s.name||''),marks:s.marks??''}));
+     if(isNonEmpty)seeded.classes[c].students=roster.map(s=>({roll:String(s.roll||''),name:String(s.name||''),marks:s.marks??'',gender:s.gender==='girl'?'girl':s.gender==='boy'?'boy':defaultGender(c,s.roll)}));
     }
    }
    if(oldClass?.details)seeded.classes[c].details={...seeded.classes[c].details,...oldClass.details};
@@ -454,7 +508,7 @@ function mergeSeed(saved){
    const current=oldClass.students;
    // Keep the current, edited roster, unless it is an old empty placeholder.
    const hasAny=current.some(s=>String(s.name||'').trim());
-   if(hasAny)seeded.classes[c].students=current.map(s=>({roll:String(s.roll??''),name:String(s.name??''),marks:s.marks??''}));
+   if(hasAny)seeded.classes[c].students=current.map(s=>({roll:String(s.roll??''),name:String(s.name??''),marks:s.marks??'',gender:s.gender==='girl'?'girl':s.gender==='boy'?'boy':defaultGender(c,s.roll)}));
   }
   if(oldClass?.details)seeded.classes[c].details={...seeded.classes[c].details,...oldClass.details};
  });
@@ -529,7 +583,7 @@ function renderMarks(){
  roster().forEach((s,i)=>{
   if(q&&!(`${s.roll} ${s.name}`.toLowerCase().includes(q)))return;
   const g=gradeFor(s.marks),tr=document.createElement('tr');
-  tr.innerHTML=`<td class="roll-cell">${esc(s.roll)}</td><td class="name-cell">${esc(s.name)}</td>
+  tr.innerHTML=`<td class="roll-cell">${esc(s.roll)}</td><td class="name-cell ${s.gender==='girl'?'name-girl':'name-boy'}">${esc(s.name)}</td>
    <td><input class="marks-field" type="number" inputmode="decimal" data-mark-index="${i}" min="0" max="${maxMarks()}" step="any" placeholder="—" value="${esc(s.marks)}" aria-label="Marks for ${esc(s.name)}"></td>
    <td style="text-align:center"><span class="grade-pill ${g?'':'empty'}" id="grade-${i}">${g||'—'}</span></td>
    <td style="text-align:center"><span class="helper" id="status-${i}">${s.marks===''?'Pending':'Entered'}</span></td>`;
@@ -546,7 +600,7 @@ function renderRoster(){
  records.forEach(s=>{
   const card=document.createElement('div');card.className='list-card';
   card.innerHTML=`<div class="avatar">${esc(initials(s.name))}</div>
-   <div class="list-main"><strong>${esc(s.name)}</strong><small>Roll No. ${esc(s.roll)} · Class ${currentClass}</small></div>
+   <div class="list-main"><strong class="${s.gender==='girl'?'name-girl':'name-boy'}">${esc(s.name)}</strong><small>Roll No. ${esc(s.roll)} · Class ${currentClass} · ${s.gender==='girl'?'Girl':'Boy'}</small></div>
    <button class="btn btn-blue btn-sm" data-edit-student="${s.index}">Edit</button>
    <button class="action-icon" data-delete-student="${s.index}" title="Delete student" aria-label="Delete ${esc(s.name)}">×</button>`;
   root.appendChild(card);
@@ -642,16 +696,16 @@ $('marksRows').addEventListener('input',e=>{
  updateStats();save();
 });
 $('addStudentBtn').addEventListener('click',()=>{
- const roll=$('newRoll').value.trim(),name=$('newName').value.trim();
+ const roll=$('newRoll').value.trim(),name=$('newName').value.trim(),gender=$('newGender').value;
  if(!roll||!name){alert('Please enter both roll number and student name.');return}
  if(roster().some(s=>String(s.roll).toLowerCase()===roll.toLowerCase())){alert('This roll number already exists in Class '+currentClass+'.');return}
- roster().push({roll,name,marks:''});$('newName').value='';renderAll();save();$('newName').focus();
+ roster().push({roll,name,marks:'',gender});$('newName').value='';$('newGender').value='boy';renderAll();save();$('newName').focus();
 });
 $('newName').addEventListener('keydown',e=>{if(e.key==='Enter')$('addStudentBtn').click()});
 $('rosterSearch').addEventListener('input',renderRoster);
 $('rosterList').addEventListener('click',e=>{
  const edit=e.target.closest('[data-edit-student]');
- if(edit){editIndex=Number(edit.dataset.editStudent);const s=roster()[editIndex];if(!s)return;$('editRoll').value=s.roll;$('editName').value=s.name;$('editDialog').showModal();return}
+ if(edit){editIndex=Number(edit.dataset.editStudent);const s=roster()[editIndex];if(!s)return;$('editRoll').value=s.roll;$('editName').value=s.name;$('editGender').value=s.gender||defaultGender(currentClass,s.roll);$('editDialog').showModal();return}
  const del=e.target.closest('[data-delete-student]');
  if(del){const i=Number(del.dataset.deleteStudent),s=roster()[i];if(!s)return;
   if(confirm('Delete '+s.name+' from Class '+currentClass+'? This also removes the marks entered for this student.')){
@@ -662,10 +716,10 @@ $('rosterList').addEventListener('click',e=>{
 $('editForm').addEventListener('submit',e=>{
  if(e.submitter?.value==='cancel')return;
  e.preventDefault();
- const roll=$('editRoll').value.trim(),name=$('editName').value.trim();
+ const roll=$('editRoll').value.trim(),name=$('editName').value.trim(),gender=$('editGender').value;
  if(!roll||!name){alert('Roll number and name are required.');return}
  if(roster().some((s,i)=>i!==editIndex&&String(s.roll).toLowerCase()===roll.toLowerCase())){alert('That roll number is already used in this class.');return}
- roster()[editIndex].roll=roll;roster()[editIndex].name=name;
+ roster()[editIndex].roll=roll;roster()[editIndex].name=name;roster()[editIndex].gender=gender;
  $('editDialog').close();renderAll();save();
 });
 $('gradeGrid').addEventListener('change',e=>{
@@ -717,7 +771,13 @@ function printReport(){
  const body=$('printRows');body.innerHTML='';
  all.forEach(s=>{
   const tr=document.createElement('tr');
-  [s.roll,s.name,formatMark(s.marks),gradeFor(s.marks)||'—'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+  [s.roll,s.name,formatMark(s.marks),gradeFor(s.marks)||'—'].forEach((v,index)=>{
+   const td=document.createElement('td');td.textContent=v;
+   if(index===1)td.className='print-name '+(s.gender==='girl'?'girl-name':'boy-name');
+   if(index===2)td.className='print-marks';
+   if(index===3)td.className='print-grade';
+   tr.appendChild(td);
+  });
   body.appendChild(tr);
  });
  $('printArea').setAttribute('aria-hidden','false');
