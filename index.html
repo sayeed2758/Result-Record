@@ -164,6 +164,7 @@ dialog::backdrop{background:#10263c99;backdrop-filter:blur(3px)}
  .print-table th,.print-table td{border:.25mm solid #333;padding:1.45mm 2mm;font-size:9pt;color:#111}
  .print-table th{background:#e8f1f6!important;text-transform:uppercase;font-size:8.3pt;text-align:center;font-weight:900;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .print-table td:nth-child(1),.print-table td:nth-child(3),.print-table td:nth-child(4){text-align:center}
+ .print-table td:nth-child(3){font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.25pt}
  .print-table td:nth-child(2){text-align:left}
  .print-table thead{display:table-header-group}
  .print-table tr{page-break-inside:avoid;break-inside:avoid}
@@ -475,10 +476,24 @@ function maxMarks(){
 function gradeFor(m){
  if(m===''||m===null||m===undefined)return '';
  const score=Number(m),full=maxMarks();
- if(!Number.isFinite(score)||!Number.isInteger(score)||score<0||score>full)return '';
+ if(!Number.isFinite(score)||score<0||score>full)return '';
+ // The official chart lists whole-number ranges. For decimal marks, round
+ // to the nearest whole mark for grade lookup (half marks round upward),
+ // while preserving the exact entered decimal in storage and on the printout.
+ const gradeScore=Math.floor(score+0.5);
  const bands=GRADE_BANDS[full]||[];
- const hit=bands.find(([label,min,max])=>score>=min&&score<=max);
+ const hit=bands.find(([label,min,max])=>gradeScore>=min&&gradeScore<=max);
  return hit?hit[0]:'NG';
+}
+function formatMark(value){
+ if(value===''||value===null||value===undefined)return '—';
+ const raw=String(value).trim();
+ if(!Number.isFinite(Number(raw)))return raw;
+ const parts=raw.split('.');
+ let whole=parts[0]||'0';
+ // Print single-digit marks in two-digit form (e.g. 5 -> 05, 5.5 -> 05.5).
+ if(whole.length===1)whole='0'+whole;
+ return parts.length>1?whole+'.'+parts.slice(1).join('.'):whole;
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function initials(s){return String(s||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}
@@ -515,7 +530,7 @@ function renderMarks(){
   if(q&&!(`${s.roll} ${s.name}`.toLowerCase().includes(q)))return;
   const g=gradeFor(s.marks),tr=document.createElement('tr');
   tr.innerHTML=`<td class="roll-cell">${esc(s.roll)}</td><td class="name-cell">${esc(s.name)}</td>
-   <td><input class="marks-field" type="number" data-mark-index="${i}" min="0" max="${maxMarks()}" step="1" placeholder="—" value="${esc(s.marks)}" aria-label="Marks for ${esc(s.name)}"></td>
+   <td><input class="marks-field" type="number" inputmode="decimal" data-mark-index="${i}" min="0" max="${maxMarks()}" step="any" placeholder="—" value="${esc(s.marks)}" aria-label="Marks for ${esc(s.name)}"></td>
    <td style="text-align:center"><span class="grade-pill ${g?'':'empty'}" id="grade-${i}">${g||'—'}</span></td>
    <td style="text-align:center"><span class="helper" id="status-${i}">${s.marks===''?'Pending':'Entered'}</span></td>`;
   tbody.appendChild(tr);
@@ -615,8 +630,8 @@ $('marksSearch').addEventListener('input',renderMarks);
 $('marksRows').addEventListener('input',e=>{
  const input=e.target.closest('[data-mark-index]');if(!input)return;
  const i=Number(input.dataset.markIndex),v=input.value;
- if(v!==''&&(!Number.isFinite(Number(v))||!Number.isInteger(Number(v))||Number(v)<0||Number(v)>maxMarks())){
-  input.setCustomValidity('Enter a whole-number mark from 0 to '+maxMarks()+'.');input.reportValidity();input.setCustomValidity('');
+ if(v!==''&&(!Number.isFinite(Number(v))||Number(v)<0||Number(v)>maxMarks())){
+  input.setCustomValidity('Enter marks from 0 to '+maxMarks()+'. Decimal marks are allowed (for example, 7.5).');input.reportValidity();input.setCustomValidity('');
   input.value=roster()[i].marks;
   return;
  }
@@ -697,12 +712,12 @@ function printReport(){
  if(entered.length){
   const vals=entered.map(s=>Number(s.marks)),avg=vals.reduce((a,b)=>a+b,0)/vals.length;
   $('pAverage').textContent=(avg/maxMarks()*100).toFixed(1)+'%';
-  $('pHighest').textContent=String(Math.max(...vals));
+  $('pHighest').textContent=formatMark(Math.max(...vals));
  }else{$('pAverage').textContent='—';$('pHighest').textContent='—'}
  const body=$('printRows');body.innerHTML='';
  all.forEach(s=>{
   const tr=document.createElement('tr');
-  [s.roll,s.name,s.marks===''?'—':s.marks,gradeFor(s.marks)||'—'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+  [s.roll,s.name,formatMark(s.marks),gradeFor(s.marks)||'—'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
   body.appendChild(tr);
  });
  $('printArea').setAttribute('aria-hidden','false');
